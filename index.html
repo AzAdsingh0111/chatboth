@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveLine Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="heart-badge" aria-hidden="true">♥</div>
+      <p class="eyebrow">Private couple chat</p>
+      <h1>Say it with a heart.</h1>
+      <p class="subtitle">
+        A simple black chat for two people, made soft with heart details and messages that fade after 1 minute.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-value">60s</span>
+          <span class="stat-label">message life</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">2</span>
+          <span class="stat-label">chat sides</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">♥</span>
+          <span class="stat-label">soft mood</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-card" aria-label="Couple chat app">
+      <header class="chat-header">
+        <div class="avatar-wrap">
+          <div class="avatar">A</div>
+          <span class="online-dot"></span>
+        </div>
+        <div>
+          <h2>Amour Chat</h2>
+          <p>Messages disappear after one minute.</p>
+        </div>
+        <button class="ghost-button" id="clearChatBtn" type="button">Clear chat</button>
+      </header>
+
+      <div class="sender-switch" role="group" aria-label="Choose who is sending the message">
+        <button class="sender-option is-active" type="button" data-sender="you">You</button>
+        <button class="sender-option" type="button" data-sender="partner">Partner</button>
+      </div>
+
+      <div class="quick-prompts" aria-label="Quick proposal prompts">
+        <button class="prompt-chip" data-message="Your smile still wins my heart every single day.">Sweet line</button>
+        <button class="prompt-chip" data-message="I choose you today, tomorrow, and every tomorrow after that.">Promise</button>
+        <button class="prompt-chip" data-message="Yes, I want this forever with you.">Yes reply</button>
+        <button class="prompt-chip" data-message="Meet me under the stars and let us plan our future.">Date idea</button>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text"></div>
+
+      <form class="composer" id="chatForm">
+        <input id="messageInput" name="message" type="text" maxlength="180" placeholder="Write something lovely..." autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+      <p class="hint">Tip: switch who is sending, then keep the conversation moving. Every message still fades away after 60 seconds.</p>
+    </section>
+  </main>
+
+  <template id="messageTemplate">
+    <article class="message">
+      <div class="message-bubble"></div>
+      <div class="message-meta">
+        <span class="message-author"></span>
+        <span class="message-time"></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
